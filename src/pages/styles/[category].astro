@@ -68,5 +68,20 @@ const jsonLd = [
         No styles in this category yet. Check back soon.
       </p>
     </section>
+    {name === 'Business & Executive' && (
+      <aside class="style-feedback" aria-labelledby="style-feedback-title">
+        <h2 id="style-feedback-title">Missing a style for your brand?</h2>
+        <p>Help shape future styles. Tell us what is difficult about matching your brand in AI presentations. The gallery remains free.</p>
+        <a href="https://github.com/YamilAyma/notebooklm-prompt-styles/issues/new?title=Business%20style%20feedback">Share feedback on GitHub</a>
+        <p><small>GitHub feedback is public and requires an account. Please do not share contact details or confidential brand materials.</small></p>
+      </aside>
+    )}
   </main>
 </Layout>
+
+<style>
+  .style-feedback { max-width: 64rem; margin: 2rem auto; padding: 1.25rem; border: 1px solid currentColor; border-radius: .75rem; }
+  .style-feedback h2 { font-size: 1.125rem; margin: 0 0 .5rem; }
+  .style-feedback p { margin: .5rem 0; }
+  .style-feedback a { text-decoration: underline; }
+</style>
