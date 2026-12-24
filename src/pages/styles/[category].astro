@@ -72,8 +72,9 @@ const jsonLd = [
       <aside class="style-feedback" aria-labelledby="style-feedback-title">
         <h2 id="style-feedback-title">Missing a style for your brand?</h2>
         <p>We’re exploring an optional custom brand style for NotebookLM: an original tailored prompt, a short usage guide and one revision, at a proposed price of US$19. The gallery remains free.</p>
-        <p><a href="https://github.com/YamilAyma/notebooklm-prompt-styles/issues/67">Vote on the $19 pilot</a> · <a href="https://github.com/YamilAyma/notebooklm-prompt-styles/issues/new?title=Business%20style%20feedback">Share other feedback</a></p>
-        <p><small>This is a non-binding interest poll, not an order. GitHub reactions and feedback are public and require an account. Please do not share contact details or confidential brand materials.</small></p>
+        <p><a class="style-feedback__cta" href="https://forms.gle/gXTngUz9vV1XuU1F9">Register interest</a></p>
+        <p><small>No payment or commitment. Respond via Google Forms without signing in; email is optional. Please do not share confidential brand or client materials.</small></p>
+        <p class="style-feedback__other"><small>Prefer public feedback? <a href="https://github.com/YamilAyma/notebooklm-prompt-styles/issues/67">Vote on GitHub</a> or <a href="https://github.com/YamilAyma/notebooklm-prompt-styles/issues/new?title=Business%20style%20feedback">share a suggestion</a>. GitHub requires an account; please do not post personal or confidential details.</small></p>
       </aside>
     )}
   </main>
@@ -84,4 +85,9 @@ const jsonLd = [
   .style-feedback h2 { font-size: 1.125rem; margin: 0 0 .5rem; }
   .style-feedback p { margin: .5rem 0; }
   .style-feedback a { text-decoration: underline; }
+  .style-feedback .style-feedback__cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .625rem 1rem; margin: .375rem 0; border-radius: var(--radius-pill, 999px); background: var(--color-text); color: var(--color-surface); font-weight: 700; text-decoration: none; transition: transform var(--duration-fast, 150ms); }
+  .style-feedback .style-feedback__cta:hover { transform: translateY(-1px); }
+  .style-feedback .style-feedback__cta:active { transform: translateY(1px); }
+  .style-feedback .style-feedback__cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .style-feedback__other { color: var(--color-text-secondary); }
 </style>
