@@ -3,6 +3,7 @@
  */
 
 import { copyToClipboard } from './utils.js';
+import { track } from './analytics.js';
 
 let tooltipEl, tooltipYaml, tooltipCopy;
 let currentStyleData = null;
@@ -18,11 +19,13 @@ export function initTooltip() {
   tooltipCopy.addEventListener('click', (e) => {
     e.stopPropagation();
     if (currentStyleData) {
+      const styleId = currentStyleData.id;
       const textEl = tooltipCopy.querySelector('.copy-btn__text');
       const original = textEl.textContent;
 
       copyToClipboard(currentStyleData.yamlContent, 'Prompt Copied!').then((success) => {
         if (success) {
+          track('prompt_copied', { style_id: styleId, surface: 'tooltip' });
           textEl.textContent = 'Copied!';
           tooltipCopy.classList.add('copy-btn--copied');
           setTimeout(() => {

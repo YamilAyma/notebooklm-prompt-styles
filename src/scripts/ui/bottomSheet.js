@@ -3,6 +3,7 @@
  */
 
 import { copyToClipboard } from '../utils.js';
+import { track } from '../analytics.js';
 import { activateFocusTrap } from './focusTrap.js';
 import { stylePath } from '../../lib/stylePage.js';
 
@@ -20,11 +21,13 @@ export function initBottomSheet() {
   copyBtn?.addEventListener('click', () => {
     const yaml = document.getElementById('sheet-yaml')?.textContent;
     if (yaml) {
+      const styleId = sheet?.dataset.styleId;
       const textEl = copyBtn.querySelector('.copy-btn__text');
       const original = textEl.textContent;
 
       copyToClipboard(yaml, 'Prompt Copied!').then((success) => {
         if (success) {
+          track('prompt_copied', { style_id: styleId, surface: 'bottom_sheet' });
           textEl.textContent = 'Copied!';
           copyBtn.classList.add('copy-btn--copied');
           setTimeout(() => {
@@ -49,6 +52,7 @@ export function openBottomSheet(style) {
 
   if (!sheet || !style) return;
 
+  sheet.dataset.styleId = style.id;
   title.textContent = style.name;
   yaml.textContent = style.yamlContent;
   const pageLink = document.getElementById('sheet-page');

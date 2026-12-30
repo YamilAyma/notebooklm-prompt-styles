@@ -14,6 +14,7 @@ import { syncCardSelection } from './card.js';
 import { buildYamlBundle } from '../../lib/bundle.js';
 import { canCompare, compareUrl } from '../../lib/compare.js';
 import { copyToClipboard } from '../utils.js';
+import { track } from '../analytics.js';
 import { t } from '../i18n.js';
 
 /**
@@ -61,10 +62,13 @@ export function initSelection(stylesById, getVisibleStyles) {
       .map((id) => stylesById.get(id))
       .filter(Boolean);
     if (styles.length === 0) return;
-    await copyToClipboard(
-      buildYamlBundle(styles),
-      t('selectionCopied').replace('{n}', styles.length),
-    );
+    if (
+      await copyToClipboard(
+        buildYamlBundle(styles),
+        t('selectionCopied').replace('{n}', styles.length),
+      )
+    )
+      track('prompt_copied', { surface: 'bundle', style_count: styles.length });
   });
 
   compareBtn.addEventListener('click', () => {

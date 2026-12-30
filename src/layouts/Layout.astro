@@ -1,5 +1,6 @@
 ---
 import Footer from '../components/Footer.astro';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import FAQ from '../components/FAQ.astro';
 import SunIcon from '~icons/carbon/sun';
 import MoonIcon from '~icons/carbon/moon';
@@ -247,6 +248,7 @@ const siteHost = Astro.site?.host;
 
   <!-- Footer -->
   <FAQ />
+  <AnalyticsConsent />
   <Footer />
 
   <!-- Toast -->
@@ -258,6 +260,8 @@ const siteHost = Astro.site?.host;
 
   <script>
     import "../scripts/app.js";
+    import { initAnalytics } from "../scripts/analytics.js";
+    initAnalytics();
   </script>
 </body>
 </html>

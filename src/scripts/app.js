@@ -3,6 +3,7 @@
  */
 
 import { isFavorite } from './favorites.js';
+import { track } from './analytics.js';
 import { initTooltip } from './tooltip.js';
 import { initNavigation } from './navigation.js';
 import { initTheme } from './theme.js';
@@ -331,9 +332,22 @@ function initSearch() {
   syncFilterControls();
 
   let timer;
+  let analyticsTimer;
   input.addEventListener('input', () => {
     clearTimeout(timer);
     timer = setTimeout(() => updateFilters({ q: input.value }), 150);
+    clearTimeout(analyticsTimer);
+    analyticsTimer = setTimeout(() => {
+      const queryLength = input.value.trim().length;
+      if (!queryLength) return;
+      const properties = {
+        query_length: queryLength,
+        result_count: currentStyles.length,
+        category: getPageCategory(),
+      };
+      track('search_performed', properties);
+      if (!currentStyles.length) track('search_no_results', properties);
+    }, 900);
   });
 
   input.addEventListener('keydown', (e) => {

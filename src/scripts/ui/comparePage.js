@@ -5,6 +5,7 @@
 import { parseCompareIds, compareSearch, MAX_COMPARE } from '../../lib/compare.js';
 import { getPalette, stylePath } from '../../lib/stylePage.js';
 import { copyToClipboard } from '../utils.js';
+import { track } from '../analytics.js';
 import { t } from '../i18n.js';
 
 const el = (tag, className, text) => {
@@ -99,7 +100,10 @@ export function initComparePage(categories) {
 
     const copy = el('button', 'chip chip--primary', t('sheetCopy'));
     copy.type = 'button';
-    copy.addEventListener('click', () => copyToClipboard(style.yamlContent, 'Prompt Copied!'));
+    copy.addEventListener('click', async () => {
+      if (await copyToClipboard(style.yamlContent, 'Prompt Copied!'))
+        track('prompt_copied', { style_id: style.id, surface: 'compare' });
+    });
     const details = el('details', 'compare-col__yaml');
     details.append(el('summary', '', 'Prompt'), el('pre', 'style-page__code', style.yamlContent));
     box.append(copy, details);

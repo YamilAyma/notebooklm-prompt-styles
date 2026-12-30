@@ -175,3 +175,19 @@ The site is built using Astro and deployed as a static site (SSG).
   - Build Command: `npm run build`
   - Output Directory: `dist`
 
+## Product analytics (opt-in)
+
+Set `PUBLIC_POSTHOG_PROJECT_TOKEN` and `PUBLIC_POSTHOG_HOST` in the hosting environment (production and any approved preview), then rebuild. Use the project's browser ingestion key, never a personal API key. Without both variables, analytics and its consent controls stay disabled.
+
+Visitors can accept or decline; no SDK initializes before acceptance. The footer preference control permits withdrawal. Global Privacy Control and Do Not Track are respected. No prompt contents, raw search text, email, form responses, full referrer URLs, query parameters, session recordings or automatic clicks are collected.
+
+| Event | Meaning |
+| --- | --- |
+| `$pageview`, `category_viewed`, `style_viewed` | Consented visits and catalog interest |
+| `prompt_copied` | Successful clipboard copy (including comparison/selection) |
+| `search_performed`, `search_no_results` | Debounced search and zero-results friction; counts only |
+| `favorite_added`, `tutorial_viewed` | Engagement and learning |
+| `custom_service_viewed`, `custom_service_clicked` | Offer exposure and tutorial CTA |
+| `form_link_clicked` | Outbound form interest, **not** a completed submission or sale |
+
+After deployment, a human should accept analytics, open a style, copy a prompt and verify the resulting events in the project's Live Events. Declining must leave the product fully usable. Use consented unique visitors as the denominator; analytics are not a census. Compare completed responses and paid orders separately using aggregate counts. Never send form contents to analytics.

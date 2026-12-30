@@ -3,6 +3,7 @@
  */
 
 import { isFavorite, toggleFavorite } from '../favorites.js';
+import { track } from '../analytics.js';
 import { show as showTooltip, scheduleHide as hideTooltip } from '../tooltip.js';
 import { openBottomSheet } from './bottomSheet.js';
 import { isMobile } from '../utils.js';
@@ -134,6 +135,7 @@ function bindFavoriteButton(favBtn, style, onFavoriteUpdate) {
   favBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     const nowFav = toggleFavorite(style.id);
+    if (nowFav) track('favorite_added', { style_id: style.id });
 
     // Animation
     if (nowFav) {
