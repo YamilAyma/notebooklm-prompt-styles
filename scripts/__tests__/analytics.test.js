@@ -71,9 +71,18 @@ describe('optional usage analytics', () => {
     expect(options.person_profiles).toBe('never');
     const event = options.before_send({
       event: 'search_performed',
-      properties: { query: 'secret', query_length: 6, result_count: 0, $referrer: 'private' },
+      properties: {
+        token: 'test-token',
+        distinct_id: 'anonymous-id',
+        query: 'secret',
+        query_length: 6,
+        result_count: 0,
+        $referrer: 'private',
+      },
     });
     expect(event.properties).toMatchObject({
+      token: 'test-token',
+      distinct_id: 'anonymous-id',
       query_length: 6,
       result_count: 0,
       $current_url: 'https://example.org/styles/',
