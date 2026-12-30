@@ -29,6 +29,7 @@ const eventFields = [
   'style_count',
 ];
 const sdkFields = [
+  'token', // Public ingestion key required by PostHog's before_send contract.
   'distinct_id',
   '$session_id',
   '$insert_id',
