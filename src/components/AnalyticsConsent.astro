@@ -1,0 +1,17 @@
+<section id="analytics-choice" class="analytics-choice" aria-label="Optional usage analytics" hidden>
+  <p data-i18n="analyticsNotice">Help us improve SlideStylesHub by allowing optional usage analytics via PostHog. We measure page views and actions, not search text or prompt contents. No session recordings. Change your choice anytime.</p>
+  <div>
+    <button type="button" data-analytics-choice="accepted" data-i18n="analyticsAccept">Allow analytics</button>
+    <button type="button" data-analytics-choice="declined" data-i18n="analyticsDecline">No thanks</button>
+  </div>
+</section>
+<button type="button" id="analytics-settings" class="analytics-settings" data-i18n="analyticsSettings" hidden>Analytics preferences</button>
+
+<style>
+  .analytics-choice { position: fixed; inset: auto 1rem 1rem; max-width: 34rem; margin: 0 auto; z-index: 1000; padding: 1rem; color: var(--color-text); background: var(--color-surface); border: 1px solid currentColor; border-radius: .75rem; box-shadow: 0 8px 32px #0003; }
+  .analytics-choice p { margin: 0 0 .75rem; line-height: 1.5; }
+  .analytics-choice div { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .analytics-choice button, .analytics-settings { min-height: 44px; background: transparent; color: inherit; border: 1px solid currentColor; padding: .5rem .875rem; border-radius: .5rem; cursor: pointer; }
+  .analytics-settings { display: block; margin: 1rem auto; }
+  .analytics-settings[hidden], .analytics-choice[hidden] { display: none; }
+</style>

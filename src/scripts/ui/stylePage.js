@@ -3,6 +3,7 @@
  */
 
 import { copyToClipboard } from '../utils.js';
+import { track } from '../analytics.js';
 
 export function initStylePage() {
   const page = document.getElementById('style-page');
@@ -18,6 +19,7 @@ export function initStylePage() {
 
     copyToClipboard(yaml, 'Prompt Copied!').then((success) => {
       if (!success) return;
+      track('prompt_copied', { style_id: page.dataset.styleId, surface: 'style_page' });
       textEl.textContent = 'Copied!';
       copyBtn.classList.add('copy-btn--copied');
       setTimeout(() => {

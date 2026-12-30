@@ -4,6 +4,11 @@
 
 export const translations = {
   en: {
+    analyticsNotice:
+      'Help improve SlideStylesHub with optional usage analytics via PostHog. We measure pages and actions, not search text or prompt contents. No session recordings. Change your choice anytime.',
+    analyticsAccept: 'Allow analytics',
+    analyticsDecline: 'No thanks',
+    analyticsSettings: 'Analytics preferences',
     heroTitle: 'Premium Styles for NotebookLM',
     heroSub: 'curated prompts for NotebookLM',
     navAll: 'All Styles',
@@ -137,6 +142,11 @@ export const translations = {
     viewResult: 'View Final Result (PDF)',
   },
   es: {
+    analyticsNotice:
+      'Ayúdanos a mejorar SlideStylesHub con analítica opcional de PostHog. Medimos páginas y acciones, no textos de búsqueda ni prompts. No grabamos sesiones. Puedes cambiar tu elección.',
+    analyticsAccept: 'Permitir analítica',
+    analyticsDecline: 'No, gracias',
+    analyticsSettings: 'Preferencias de analítica',
     heroTitle: 'Estilos Premium para NotebookLM',
     heroSub: 'prompts de diseño visual para NotebookLM',
     navAll: 'Todos',
@@ -273,6 +283,11 @@ export const translations = {
     viewResult: 'Ver Resultado Final (PDF)',
   },
   pt: {
+    analyticsNotice:
+      'Ajude a melhorar o SlideStylesHub com análises opcionais via PostHog. Medimos páginas e ações, não o texto das pesquisas ou prompts. Sem gravações de sessões. Altere sua escolha quando quiser.',
+    analyticsAccept: 'Permitir análises',
+    analyticsDecline: 'Não, obrigado',
+    analyticsSettings: 'Preferências de análise',
     heroTitle: 'Estilos Premium para NotebookLM',
     heroSub: 'prompts de design visual para NotebookLM',
     navAll: 'Todos',
