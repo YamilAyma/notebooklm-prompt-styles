@@ -89,6 +89,13 @@ import YouTubeLink from '../components/YouTubeLink.astro';
           </div>
         </div>
 
+        <section class="brand-guide" aria-labelledby="brand-guide-title">
+          <h2 id="brand-guide-title">Make slides match your brand</h2>
+          <p>Start with a free <a href="/styles/business-%26-executive/">business style</a>. In the copied prompt, replace the palette with your brand colors, describe your preferred typography and specify how charts and illustrations should look.</p>
+          <p>Generate a short test deck using non-confidential material. Check contrast, consistency and factual accuracy before using it in a real presentation. Exact brand matching is not guaranteed.</p>
+          <p>Need help tailoring a prompt? <a href="/styles/business-%26-executive/#style-feedback-title">Explore our optional custom style pilot</a>. The free gallery remains available.</p>
+        </section>
+
         <div class="how-to-cta">
           <a href="/" class="btn-primary">Explore Styles</a>
           
@@ -207,6 +214,11 @@ import YouTubeLink from '../components/YouTubeLink.astro';
     text-align: center;
     padding: var(--space-xl);
   }
+
+  .brand-guide { max-width: 900px; margin: var(--space-4xl) auto 0; line-height: 1.6; }
+  .brand-guide h2 { font-size: 1.5rem; margin-bottom: var(--space-md); }
+  .brand-guide p { margin: var(--space-md) 0; }
+  .brand-guide a { text-decoration: underline; }
 
   .how-to-cta {
     text-align: center;
